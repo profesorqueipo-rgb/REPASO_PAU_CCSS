@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan de Repaso PAU · Matemáticas 2.º Bachillerato</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Georgia,'Times New Roman',serif;background:#FAFAF7;color:#1a1a18;line-height:1.6;font-size:14px}
+  .page{max-width:900px;margin:0 auto;padding:2.5rem 2rem}
+  
+  /* Header */
+  .header{border-bottom:2px solid #1a1a18;padding-bottom:1.25rem;margin-bottom:2rem}
+  .kicker{font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:#6b6b68;font-family:Arial,sans-serif;margin-bottom:0.5rem}
+  h1{font-size:28px;font-weight:700;letter-spacing:-0.5px;line-height:1.2;margin-bottom:0.25rem}
+  .subtitle{font-size:13px;color:#6b6b68;font-family:Arial,sans-serif}
+
+  /* Legend */
+  .legend{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1.75rem;align-items:center}
+  .legend-label{font-size:11px;color:#6b6b68;font-family:Arial,sans-serif;margin-right:4px}
+  .badge{font-size:11px;padding:3px 10px;border-radius:3px;font-family:Arial,sans-serif;font-weight:600;letter-spacing:0.03em}
+  .badge-teal{background:#d0f0e5;color:#095c43}
+  .badge-blue{background:#d8ebfc;color:#0b4a87}
+  .badge-purple{background:#e8e6fd;color:#3a3395}
+  .badge-amber{background:#fdefd0;color:#7a3e05}
+  .badge-coral{background:#fce0d5;color:#7a2a10}
+  .badge-gray{background:#e8e7e2;color:#4a4a47}
+
+  /* Schedule table */
+  .cuadrante-title{font-size:13px;letter-spacing:0.1em;text-transform:uppercase;font-family:Arial,sans-serif;font-weight:700;color:#6b6b68;margin-bottom:1rem;border-top:0.5px solid #c8c7c2;padding-top:1rem}
+  .sched-wrap{overflow-x:auto;margin-bottom:2rem}
+  table.sched{width:100%;border-collapse:separate;border-spacing:5px;font-family:Arial,sans-serif;font-size:12px}
+  table.sched th{font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#6b6b68;padding:6px 8px;text-align:center}
+  table.sched th.week-th{text-align:left;width:70px}
+  table.sched td.week-label{font-size:11px;font-weight:700;color:#6b6b68;padding:8px;vertical-align:top}
+  table.sched td.day-cell{border-radius:5px;padding:10px 11px;vertical-align:top;min-width:130px}
+  td.teal-cell{background:#baebd6}
+  td.blue-cell{background:#b2d5f5}
+  td.purple-cell{background:#cdc9f3}
+  td.amber-cell{background:#f9d18a}
+  td.coral-cell{background:#f5c6b2}
+  td.gray-cell{background:#dddcd6;opacity:0.7}
+  .cell-session{font-size:9px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:3px}
+  .teal-cell .cell-session{color:#064d38}
+  .blue-cell .cell-session{color:#0b3f75}
+  .purple-cell .cell-session{color:#2f2b80}
+  .amber-cell .cell-session{color:#6a3604}
+  .coral-cell .cell-session{color:#6a2410}
+  .gray-cell .cell-session{color:#555550}
+  .cell-title{font-size:13px;font-weight:700;margin-bottom:3px}
+  .teal-cell .cell-title{color:#031f17}
+  .blue-cell .cell-title{color:#041c34}
+  .purple-cell .cell-title{color:#16133a}
+  .amber-cell .cell-title{color:#2e1502}
+  .coral-cell .cell-title{color:#2e0d06}
+  .gray-cell .cell-title{color:#3a3a37;font-style:italic}
+  .cell-sub{font-size:10px;font-weight:400}
+  .teal-cell .cell-sub{color:#0a6645}
+  .blue-cell .cell-sub{color:#0e5499}
+  .purple-cell .cell-sub{color:#4440a8}
+  .amber-cell .cell-sub{color:#7a4508}
+  .coral-cell .cell-sub{color:#8a2e12}
+  .gray-cell .cell-sub{color:#707070;font-style:italic}
+
+  /* Simulacro box */
+  .sim-box{border:1px solid #d85a30;border-radius:5px;padding:0.875rem 1rem;margin-bottom:2rem;background:#fff9f7;font-family:Arial,sans-serif}
+  .sim-box-title{font-size:12px;font-weight:700;color:#993c1d;margin-bottom:4px;letter-spacing:0.05em;text-transform:uppercase}
+  .sim-box p{font-size:12px;color:#4a4a47;line-height:1.5}
+
+  /* Annex section */
+  .annex-header{border-top:2px solid #1a1a18;padding-top:1.5rem;margin-bottom:1.5rem}
+  .annex-title{font-size:13px;letter-spacing:0.1em;text-transform:uppercase;font-family:Arial,sans-serif;font-weight:700;color:#6b6b68}
+  .annex-sub{font-size:12px;color:#8b8b88;font-family:Arial,sans-serif;margin-top:3px}
+
+  /* Tab nav */
+  .tab-nav{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:1.75rem;border-bottom:1px solid #d8d7d2;padding-bottom:0}
+  .tab-btn{font-family:Arial,sans-serif;font-size:12px;font-weight:600;padding:7px 16px;border:none;border-bottom:3px solid transparent;background:none;cursor:pointer;color:#6b6b68;letter-spacing:0.03em;transition:all 0.15s;border-radius:3px 3px 0 0;margin-bottom:-1px}
+  .tab-btn:hover{color:#1a1a18}
+  .tab-btn.active-teal{color:#095c43;border-bottom-color:#1d9e75;background:#f2faf6}
+  .tab-btn.active-blue{color:#0b4a87;border-bottom-color:#378add;background:#f0f6fd}
+  .tab-btn.active-purple{color:#3a3395;border-bottom-color:#7f77dd;background:#f3f2fd}
+  .tab-btn.active-amber{color:#7a3e05;border-bottom-color:#ef9f27;background:#fdf6e8}
+
+  /* Panel */
+  .panel{display:none}
+  .panel.active{display:block}
+
+  /* Within-panel sections */
+  .sec{margin-bottom:2rem}
+  .sec-title{font-size:13px;font-weight:700;font-family:Arial,sans-serif;letter-spacing:0.03em;padding:0.5rem 0.75rem;border-radius:3px;margin-bottom:1rem}
+  .sec-title-teal{background:#d0f0e5;color:#064d38}
+  .sec-title-blue{background:#d8ebfc;color:#0b4a87}
+  .sec-title-purple{background:#e8e6fd;color:#3a3395}
+  .sec-title-amber{background:#fdefd0;color:#7a3e05}
+
+  /* Formula & concept items */
+  .items{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin-bottom:0.75rem}
+  .item{background:#fff;border:0.5px solid #d8d7d2;border-radius:4px;padding:0.625rem 0.75rem}
+  .item-label{font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#8b8b88;font-family:Arial,sans-serif;margin-bottom:4px}
+  .item-formula{font-family:'Courier New',monospace;font-size:12px;color:#1a1a18;line-height:1.5}
+  .item-desc{font-size:11px;color:#6b6b68;font-family:Arial,sans-serif;margin-top:4px;line-height:1.4}
+
+  /* Full-width formula block */
+  .formula-block{background:#fff;border:0.5px solid #d8d7d2;border-left:3px solid #c8c7c2;border-radius:0 4px 4px 0;padding:0.625rem 0.875rem;font-family:'Courier New',monospace;font-size:12px;color:#1a1a18;margin-bottom:0.625rem;line-height:1.6}
+  .formula-block.teal{border-left-color:#1d9e75}
+  .formula-block.blue{border-left-color:#378add}
+  .formula-block.purple{border-left-color:#7f77dd}
+  .formula-block.amber{border-left-color:#ef9f27}
+
+  /* Small tables for derivadas, combinatoria */
+  table.ftable{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:0.75rem}
+  table.ftable th{background:#f0efea;font-family:Arial,sans-serif;font-size:11px;font-weight:700;padding:6px 8px;border:0.5px solid #d8d7d2;text-align:left}
+  table.ftable td{padding:5px 8px;border:0.5px solid #d8d7d2;font-family:'Courier New',monospace;font-size:11px;vertical-align:middle}
+  table.ftable td.desc{font-family:Arial,sans-serif;font-size:11px;color:#4a4a47}
+
+  /* Bullet lists */
+  ul.clist{font-family:Arial,sans-serif;font-size:12px;color:#4a4a47;padding-left:1.25rem;margin-bottom:0.75rem;line-height:1.7}
+  ul.clist li{margin-bottom:2px}
+  ul.clist code{font-family:'Courier New',monospace;font-size:11px;color:#1a1a18;background:#f0efea;padding:1px 4px;border-radius:2px}
+
+  .callout{background:#f8f8f4;border:0.5px solid #d8d7d2;border-radius:4px;padding:0.625rem 0.875rem;font-family:Arial,sans-serif;font-size:12px;color:#4a4a47;margin-bottom:0.75rem;line-height:1.5}
+  .callout strong{color:#1a1a18}
+
+  @media print{
+    body{background:#fff;font-size:11px}
+    .page{padding:1rem;max-width:100%}
+    h1{font-size:22px}
+    .tab-nav,.tab-btn{display:none}
+    .panel{display:block!important}
+    .sec{page-break-inside:avoid}
+    td.day-cell{min-width:100px}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ═══════════════════ HEADER ═══════════════════ -->
+<div class="header">
+  <p class="kicker">Matemáticas · 2.º Bachillerato · Selectividad</p>
+  <h1>Plan de repaso PAU<br><span style="font-weight:400;font-size:20px;color:#4a4a47">7 sesiones · 18 – 29 de mayo de 2026</span></h1>
+  <p class="subtitle" style="margin-top:0.5rem">Elaborado a partir de los resúmenes ESPACIO PRO (Oxford University Press España)</p>
+</div>
+
+<!-- ═══════════════════ LEYENDA ═══════════════════ -->
+<div class="legend">
+  <span class="legend-label">Bloques:</span>
+  <span class="badge badge-teal">Análisis</span>
+  <span class="badge badge-blue">Álgebra</span>
+  <span class="badge badge-purple">Estadística</span>
+  <span class="badge badge-amber">Prog. lineal</span>
+  <span class="badge badge-gray">Repaso</span>
+  <span class="badge badge-coral">Simulacro</span>
+  <span class="badge badge-gray" style="opacity:0.5">Sin clase</span>
+</div>
+
+<!-- ═══════════════════ CUADRANTE ═══════════════════ -->
+<p class="cuadrante-title">Cuadrante de sesiones</p>
+<div class="sched-wrap">
+<table class="sched">
+  <thead>
+    <tr>
+      <th class="week-th"></th>
+      <th>Lunes</th>
+      <th>Martes</th>
+      <th>Miércoles</th>
+      <th>Jueves</th>
+      <th>Viernes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <!-- SEMANA 18–22 mayo -->
+    <tr>
+      <td class="week-label">18–22<br>mayo</td>
+      <td class="day-cell teal-cell">
+        <div class="cell-session">Sesión 1 · lun 18</div>
+        <div class="cell-title">Análisis — Repaso completo</div>
+        <div class="cell-sub">Límites · Derivadas · Integrales</div>
+      </td>
+      <td class="day-cell blue-cell">
+        <div class="cell-session">Sesión 2 · mar 19</div>
+        <div class="cell-title">Álgebra lineal</div>
+        <div class="cell-sub">Matrices · Determinantes · Sistemas</div>
+      </td>
+      <td class="day-cell purple-cell">
+        <div class="cell-session">Sesión 3 · mié 20</div>
+        <div class="cell-title">Estadística</div>
+        <div class="cell-sub">Probabilidad · Inferencia estadística</div>
+      </td>
+      <td class="day-cell gray-cell">
+        <div class="cell-session">jue 21</div>
+        <div class="cell-title">Sin clase</div>
+      </td>
+      <td class="day-cell gray-cell">
+        <div class="cell-session">vie 22</div>
+        <div class="cell-title">No lectivo</div>
+      </td>
+    </tr>
+    <!-- SEMANA 25–29 mayo -->
+    <tr>
+      <td class="week-label">25–29<br>mayo</td>
+      <td class="day-cell amber-cell">
+        <div class="cell-session">Sesión 4 · lun 25</div>
+        <div class="cell-title">Programación lineal</div>
+        <div class="cell-sub">Inecuaciones · Región factible · Optimización</div>
+      </td>
+      <td class="day-cell gray-cell" style="opacity:1">
+        <div class="cell-session" style="color:#3a3a37">Sesión 5 · mar 26</div>
+        <div class="cell-title" style="color:#1a1a18">Repaso general</div>
+        <div class="cell-sub" style="color:#4a4a47">Ejercicios mixtos de todos los bloques</div>
+      </td>
+      <td class="day-cell coral-cell">
+        <div class="cell-session">Sesión 6 · mié 27</div>
+        <div class="cell-title">Simulacro PAU</div>
+        <div class="cell-sub">Sesión completa · Examen sin apuntes</div>
+      </td>
+      <td class="day-cell gray-cell">
+        <div class="cell-session">jue 28</div>
+        <div class="cell-title">Sin clase</div>
+      </td>
+      <td class="day-cell blue-cell">
+        <div class="cell-session">Sesión 7 · vie 29</div>
+        <div class="cell-title">Corrección + Dudas finales</div>
+        <div class="cell-sub">Revisión del simulacro · Orientaciones PAU</div>
+      </td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div class="sim-box">
+  <div class="sim-box-title">Nota sobre el simulacro (sesión 6 · miércoles 27)</div>
+  <p>Sesión completa dedicada al simulacro. Usar un examen PAU real de convocatorias anteriores. Tiempo: 90 min sin ayuda de apuntes ni formularios. La corrección se realiza en la sesión 7 (viernes 29): revisión colectiva, resolución de dudas y orientaciones finales de cara a la PAU.</p>
+</div>
+
+<!-- ═══════════════════ ANEXO RESÚMENES ═══════════════════ -->
+<div class="annex-header">
+  <p class="annex-title">Anexo: Resúmenes por bloque</p>
+  <p class="annex-sub">Formulario de referencia rápida para el repaso</p>
+</div>
+
+<!-- TAB NAV -->
+<div class="tab-nav">
+  <button class="tab-btn" id="btn-analisis" onclick="showTab('analisis','teal')">Análisis</button>
+  <button class="tab-btn" id="btn-algebra" onclick="showTab('algebra','blue')">Álgebra</button>
+  <button class="tab-btn" id="btn-estadistica" onclick="showTab('estadistica','purple')">Estadística</button>
+  <button class="tab-btn" id="btn-proglineal" onclick="showTab('proglineal','amber')">Prog. lineal</button>
+</div>
+
+<!-- ══════════ PANEL: ANÁLISIS ══════════ -->
+<div class="panel active" id="panel-analisis">
+
+  <!-- S1: Límites -->
+  <div class="sec">
+    <div class="sec-title sec-title-teal">Sesión 1 · Análisis completo — Límites y continuidad</div>
+
+    <div class="items">
+      <div class="item">
+        <div class="item-label">Límite en un punto</div>
+        <div class="item-formula">lim<sub>x→a</sub> f(x) = L</div>
+        <div class="item-desc">Valor al que se aproxima f(x) cuando x→a por ambos lados</div>
+      </div>
+      <div class="item">
+        <div class="item-label">Límites en el infinito</div>
+        <div class="item-formula">lim<sub>x→+∞</sub> f(x) &nbsp;&amp;&amp;&nbsp; lim<sub>x→−∞</sub> f(x)</div>
+        <div class="item-desc">Comportamiento de f para valores muy grandes o muy pequeños de x</div>
+      </div>
+    </div>
+
+    <p style="font-family:Arial,sans-serif;font-size:12px;font-weight:700;color:#4a4a47;margin-bottom:6px">Indeterminaciones y resolución</p>
+    <table class="ftable">
+      <thead><tr><th>Tipo</th><th>Estrategia de resolución</th></tr></thead>
+      <tbody>
+        <tr><td>∞/∞ o 0/0</td><td class="desc">Dividir num. y den. por la mayor potencia; o factorizar y simplificar</td></tr>
+        <tr><td>∞ − ∞</td><td class="desc">Operar algebraicamente; si hay raíces, multiplicar por el conjugado</td></tr>
+        <tr><td>1<sup>∞</sup></td><td class="desc">lim [f(x)]<sup>g(x)</sup> = e<sup>lim g(x)·(f(x)−1)</sup></td></tr>
+        <tr><td>0/0 (L'Hôpital)</td><td class="desc">lim f(x)/g(x) = lim f'(x)/g'(x) &nbsp;(si f,g→0 o ∞)</td></tr>
+      </tbody>
+    </table>
+
+    <p style="font-family:Arial,sans-serif;font-size:12px;font-weight:700;color:#4a4a47;margin:0.75rem 0 6px">Asíntotas</p>
+    <div class="formula-block teal">Horizontal y=k:  lim<sub>x→±∞</sub> f(x) = k</div>
+    <div class="formula-block teal">Vertical x=k:    lim<sub>x→k<sup>±</sup></sub> f(x) = ±∞  (buscar en el exterior del dominio)</div>
+    <div class="formula-block teal">Oblicua y=mx+n:  m = lim<sub>x→±∞</sub> f(x)/x &nbsp;·&nbsp; n = lim<sub>x→±∞</sub> (f(x)−mx)</div>
+
+    <p style="font-family:Arial,sans-serif;font-size:12px;font-weight:700;color:#4a4a47;margin:0.75rem 0 6px">Continuidad</p>
+    <div class="callout">f continua en x=a ⟺ (1) ∃f(a) &nbsp; (2) ∃lim<sub>x→a</sub>f(x) &nbsp; (3) lim<sub>x→a</sub>f(x) = f(a)</div>
+    <ul class="clist">
+      <li><strong>Discontinuidad evitable:</strong> ∃ el límite pero ≠ f(a) (o f(a) no existe)</li>
+      <li><strong>Discontinuidad de salto finito:</strong> los límites laterales son distintos pero finitos</li>
+      <li><strong>Discontinuidad de salto infinito:</strong> algún límite lateral es ±∞</li>
+    </ul>
+    <div class="callout"><strong>Teorema de Bolzano:</strong> Si f continua en [a,b] y f(a)·f(b)&lt;0 → ∃c∈(a,b): f(c)=0<br>
+    <strong>Teorema de Darboux:</strong> Si f continua en [a,b] → toma todos los valores entre f(a) y f(b)</div>
+  </div>
+
+  <!-- S2: Derivadas -->
+  <div class="sec">
+    <div class="sec-title sec-title-teal">Sesión 1 · Análisis completo — Derivadas y aplicaciones</div>
+
+    <div class="items">
+      <div class="item">
+        <div class="item-label">Definición</div>
+        <div class="item-formula">f'(a) = lim<sub>h→0</sub> [f(a+h)−f(a)] / h</div>
+      </div>
+      <div class="item">
+        <div class="item-label">Recta tangente en x=a</div>
+        <div class="item-formula">y − f(a) = f'(a) · (x − a)</div>
+      </div>
+      <div class="item">
+        <div class="item-label">Recta normal en x=a</div>
+        <div class="item-formula">y − f(a) = −1/f'(a) · (x − a)</div>
+      </div>
+      <div class="item">
+        <div class="item-label">Regla de la cadena</div>
+        <div class="item-formula">(f∘g)'(x) = f'(g(x)) · g'(x)</div>
+      </div>
+    </div>
+
+    <p style="font-family:Arial,sans-serif;font-size:12px;font-weight:700;color:#4a4a47;margin-bottom:6px">Tabla de derivadas elementales</p>
+    <table class="ftable">
+      <thead><tr><th>f(x)</th><th>f'(x)</th><th>f(x)</th><th>f'(x)</th></tr></thead>
+      <tbody>
+        <tr><td>x<sup>n</sup></td><td>n·x<sup>n−1</sup></td><td>e<sup>x</sup></td><td>e<sup>x</sup></td></tr>
+        <tr><td>a<sup>x</sup></td><td>a<sup>x</sup>·ln a</td><td>ln x</td><td>1/x</td></tr>
+        <tr><td>log<sub>a</sub>x</td><td>1/(x·ln a)</td><td>√x = x<sup>1/2</sup></td><td>1/(2√x)</td></tr>
+        <tr><td>(g(x))<sup>n</sup></td><td>n·(g(x))<sup>n−1</sup>·g'(x)</td><td>ln(g(x))</td><td>g'(x)/g(x)</td></tr>
+        <tr><td>a<sup>g(x)</sup></td><td>a<sup>g(x)</sup>·ln a·g'(x)</td><td>e<sup>g(x)</sup></td><td>e<sup>g(x)</sup>·g'(x)</td></tr>
+      </tbody>
+    </table>
+
+    <p style="font-family:Arial,sans-serif;font-size:12px;font-weight:700;color:#4a4a47;margin:0.75rem 0 6px">Monotonía, curvatura y extremos</p>
+    <div class="items">
+      <div class="item">
+        <div class="item-label">Monotonía</div>
+        <div class="item-formula">f'(x)&gt;0 → creciente<br>f'(x)&lt;0 → decreciente</div>
+        <div class="item-desc">f'(a)=0 es condición necesaria para extremo relativo</div>
+      </div>
+      <div class="item">
+        <div class="item-label">Curvatura</div>
+        <div class="item-formula">f''(x)&gt;0 → convexa (∪)<br>f''(x)&lt;0 → cóncava (∩)</div>
+        <div class="item-desc">Punto de inflexión si f''(a)=0 y cambia de signo</div>
+      </div>
+      <div class="item">
+        <div class="item-label">Criterio 2.ª derivada</div>
+        <div class="item-formula">f'(a)=0 y f''(a)&lt;0 → máx<br>f'(a)=0 y f''(a)&gt;0 → mín</div>
+      </div>
+    </div>
+
+    <p style="font-family:Arial,sans-serif;font-size:12px;font-weight:700;color:#4a4a47;margin:0.75rem 0 6px">Teoremas</p>
+    <ul class="clist">
+      <li><strong>Rolle:</strong> f continua en [a,b], derivable en (a,b), f(a)=f(b) → ∃c∈(a,b): f'(c)=0</li>
+      <li><strong>Lagrange (Valor Medio):</strong> ∃c∈(a,b): f'(c) = [f(b)−f(a)] / (b−a)</li>
+      <li><strong>L'Hôpital:</strong> Si lim f=lim g=0 (o ∞) → lim f/g = lim f'/g'</li>
+    </ul>
+
+    <div class="callout"><strong>Optimización:</strong> (1) Expresar la función en una sola variable. (2) Hallar f'(x)=0. (3) Comprobar que es máximo o mínimo con f'' o analizando los signos de f'.</div>
+  </div>
+
+  <!-- S3: Integrales -->
+  <div class="sec">
+    <div class="sec-title sec-title-teal">Sesión 1 · Análisis completo — Integrales</div>
+
+    <div class="items">
+      <div class="item">
+        <div class="item-label">Primitiva</div>
+        <div class="item-formula">F'(x) = f(x)</div>
+        <div class="item-desc">F es primitiva de f si su derivada es f</div>
+      </div>
+      <div class="item">
+        <div class="item-label">Integral indefinida</div>
+        <div class="item-formula">∫ f(x) dx = F(x) + C</div>
+        <div class="item-desc">Conjunto de todas las primitivas de f</div>
+      </div>
+    </div>
+
+    <p style="font-family:Arial,sans-serif;font-size:12px;font-weight:700;color:#4a4a47;margin-bottom:6px">Tabla de integrales inmediatas</p>
+    <table class="ftable">
+      <thead><tr><th>Función elemental</th><th>Integral</th><th>Función compuesta</th></tr></thead>
+      <tbody>
+        <tr><td>∫ A dx</td><td>Ax + C</td><td></td></tr>
+        <tr><td>∫ x<sup>n</sup> dx</td><td>x<sup>n+1</sup>/(n+1) + C</td><td>∫ f'(x)·(f(x))<sup>n</sup>dx = (f(x))<sup>n+1</sup>/(n+1) + C</td></tr>
+        <tr><td>∫ 1/x dx</td><td>ln|x| + C</td><td>∫ f'(x)/f(x) dx = ln|f(x)| + C</td></tr>
+        <tr><td>∫ e<sup>x</sup> dx</td><td>e<sup>x</sup> + C</td><td>∫ f'(x)·e<sup>f(x)</sup> dx = e<sup>f(x)</sup> + C</td></tr>
+        <tr><td>∫ a<sup>x</sup> dx</td><td>a<sup>x</sup>/ln a + C</td><td>∫ f'(x)·a<sup>f(x)</sup> dx = a<sup>f(x)</sup>/ln a + C</td></tr>
+      </tbody>
+    </table>
+
+    <div class="formula-block teal">Integración por partes: ∫ f'(x)·g(x) dx = f(x)·g(x) − ∫ f(x)·g'(x) dx</div>
+
+    <p style="font-family:Arial,sans-serif;font-size:12px;font-weight:700;color:#4a4a47;margin:0.75rem 0 6px">Integral definida y Regla de Barrow</p>
+    <div class="formula-block teal">∫<sub>a</sub><sup>b</sup> f(x) dx = G(b) − G(a)   (G primitiva de f)</div>
+
+    <p style="font-family:Arial,sans-serif;font-size:12px;font-weight:700;color:#4a4a47;margin:0.75rem 0 6px">Áreas y volúmenes</p>
+    <ul class="clist">
+      <li><strong>Área entre f y eje X:</strong> Calcular cortes con eje X; aplicar <code>| ∫ f(x) dx |</code> en cada subintervalo</li>
+      <li><strong>Área entre f y g:</strong> Calcular cortes entre f y g; aplicar <code>| ∫ (f(x)−g(x)) dx |</code></li>
+      <li><strong>Volumen de revolución (eje X):</strong> <code>V = ∫<sub>a</sub><sup>b</sup> π · (f(x))² dx</code></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ══════════ PANEL: ÁLGEBRA ══════════ -->
+<div class="panel" id="panel-algebra">
+
+  <!-- Matrices -->
+  <div class="sec">
+    <div class="sec-title sec-title-blue">Sesión 2 · Álgebra — Matrices</div>
+
+    <div class="items">
+      <div class="item">
+        <div class="item-label">Dimensión</div>
+        <div class="item-formula">A ∈ M<sub>m×n</sub> (m filas, n columnas)</div>
+        <div class="item-desc">Cuadrada si m=n (orden n)</div>
+      </div>
+      <div class="item">
+        <div class="item-label">Traspuesta</div>
+        <div class="item-formula">(A<sup>T</sup>)<sub>ij</sub> = a<sub>ji</sub></div>
+        <div class="item-desc">Se intercambian filas y columnas</div>
+      </div>
+      <div class="item">
+        <div class="item-label">Multiplicación</div>
+        <div class="item-formula">c<sub>ij</sub> = Σ<sub>k</sub> a<sub>ik</sub>·b<sub>kj</sub></div>
+        <div class="item-desc">Columnas de A = filas de B; no es conmutativa</div>
+      </div>
+      <div class="item">
+        <div class="item-label">Propiedades</div>
+        <div class="item-formula">(A·B)<sup>T</sup> = B<sup>T</sup>·A<sup>T</sup><br>(A·B)<sup>−1</sup> = B<sup>−1</sup>·A<sup>−1</sup></div>
+      </div>
+    </div>
+
+    <p style="font-family:Arial,sans-serif;font-size:12px;font-weight:700;color:#4a4a47;margin:0.75rem 0 6px">Rango de una matriz</p>
+    <ul class="clist">
+      <li>Número máximo de filas (o columnas) linealmente independientes</li>
+      <li>Se mantiene al: intercambiar filas, multiplicar por escalar no nulo, sumar combinación lineal de otras filas</li>
+      <li>Rango de matriz escalonada = número de filas no nulas</li>
+    </ul>
+
+    <p style="font-family:Arial,sans-serif;font-size:12px;font-weight:700;color:#4a4a47;margin:0.75rem 0 6px">Matriz inversa: Método de Gauss-Jordan</p>
+    <div class="formula-block blue">(A | I<sub>n</sub>) → operaciones de fila → (I<sub>n</sub> | A<sup>−1</sup>)</div>
+    <div class="callout">A·A<sup>−1</sup> = A<sup>−1</sup>·A = I<sub>n</sub> &nbsp;|&nbsp; La inversa solo existe si |A| ≠ 0</div>
+  </div>
+
+  <!-- Determinantes -->
+  <div class="sec">
+    <div class="sec-title sec-title-blue">Sesión 2 · Álgebra — Determinantes</div>
+
+    <div class="items">
+      <div class="item">
+        <div class="item-label">Orden 2</div>
+        <div class="item-formula">|a b; c d| = ad − bc</div>
+      </div>
+      <div class="item">
+        <div class="item-label">Orden 3 (Sarrus)</div>
+        <div class="item-formula">a11·a22·a33 + a21·a32·a13 + a12·a23·a31<br>− a13·a22·a31 − a12·a21·a33 − a23·a32·a11</div>
+      </div>
+      <div class="item">
+        <div class="item-label">Adjunto</div>
+        <div class="item-formula">A<sub>ij</sub> = (−1)<sup>i+j</sup> · m<sub>ij</sub></div>
+        <div class="item-desc">m<sub>ij</sub>: menor complementario (det. al eliminar fila i y col. j)</div>
+      </div>
+    </div>
+
+    <p style="font-family:Arial,sans-serif;font-size:12px;font-weight:700;color:#4a4a47;margin:0.75rem 0 6px">Propiedades clave</p>
+    <ul class="clist">
+      <li>Filas/columnas iguales, proporcionales o dependientes → det = 0</li>
+      <li>Sumar a una fila otra multiplicada por k → det no cambia</li>
+      <li>Intercambiar dos filas → det cambia de signo</li>
+      <li><code>|A·B| = |A|·|B|</code> &nbsp;·&nbsp; <code>|A<sup>T</sup>| = |A|</code> &nbsp;·&nbsp; <code>|kA| = k<sup>n</sup>·|A|</code></li>
+    </ul>
+
+    <div class="formula-block blue">Inversa por adjuntos:  A<sup>−1</sup> = (1/|A|) · [Adj(A)]<sup>T</sup></div>
+  </div>
+
+  <!-- Sistemas -->
+  <div class="sec">
+    <div class="sec-title sec-title-blue">Sesión 2 · Álgebra — Sistemas de ecuaciones</div>
+
+    <p style="font-family:Arial,sans-serif;font-size:12px;font-weight:700;color:#4a4a47;margin-bottom:6px">Teorema de Rouché-Fröbenius</p>
+    <table class="ftable">
+      <thead><tr><th>Condición</th><th>Clasificación</th><th>Soluciones</th></tr></thead>
+      <tbody>
+        <tr><td>rg(A) ≠ rg(A*)</td><td class="desc">Incompatible</td><td class="desc">Sin solución</td></tr>
+        <tr><td>rg(A) = rg(A*) = n</td><td class="desc">Compatible determinado</td><td class="desc">Solución única</td></tr>
+        <tr><td>rg(A) = rg(A*) &lt; n</td><td class="desc">Compatible indeterminado</td><td class="desc">Infinitas soluciones</td></tr>
+      </tbody>
+    </table>
+    <p style="font-family:Arial,sans-serif;font-size:11px;color:#6b6b68;margin-bottom:0.75rem">A* = matriz ampliada (A|B) &nbsp;·&nbsp; n = número de incógnitas</p>
+
+    <div class="formula-block blue">Regla de Cramer (si |A|≠0):  x = |A<sub>x</sub>|/|A|,  y = |A<sub>y</sub>|/|A|,  z = |A<sub>z</sub>|/|A|</div>
+    <p style="font-family:Arial,sans-serif;font-size:11px;color:#6b6b68;margin-bottom:0.75rem">A<sub>x</sub>: sustituir la columna de x por los términos independientes B (análogo para y, z)</p>
+
+    <div class="callout"><strong>Método de Gauss:</strong> Transformar el sistema en uno escalonado mediante combinaciones lineales de ecuaciones. Resolver por sustitución regresiva desde la última ecuación.</div>
+    <div class="callout"><strong>Sistemas homogéneos (AX=0):</strong> Siempre compatibles. La solución trivial x₁=x₂=…=xₙ=0 siempre es solución.</div>
+  </div>
+</div>
+
+<!-- ══════════ PANEL: ESTADÍSTICA ══════════ -->
+<div class="panel" id="panel-estadistica">
+
+  <!-- Probabilidad -->
+  <div class="sec">
+    <div class="sec-title sec-title-purple">Sesión 3 · Probabilidad</div>
+
+    <p style="font-family:Arial,sans-serif;font-size:12px;font-weight:700;color:#4a4a47;margin-bottom:6px">Combinatoria</p>
+    <table class="ftable">
+      <thead><tr><th>Nombre</th><th>¿Importa el orden?</th><th>¿Todos los elem.?</th><th>Fórmula</th></tr></thead>
+      <tbody>
+        <tr><td>Permutaciones</td><td class="desc">Sí</td><td class="desc">Sí</td><td>P<sub>n</sub> = n!</td></tr>
+        <tr><td>Perm. con repetición</td><td class="desc">Sí</td><td class="desc">Sí</td><td>P<sub>n</sub><sup>n₁,n₂,...,nₘ</sup> = n!/(n₁!·n₂!·…·nₘ!)</td></tr>
+        <tr><td>Variaciones</td><td class="desc">Sí</td><td class="desc">No</td><td>V<sub>n,m</sub> = n!/(n−m)!</td></tr>
+        <tr><td>Variaciones c/ rep.</td><td class="desc">Sí</td><td class="desc">No</td><td>VR<sub>n,m</sub> = n<sup>m</sup></td></tr>
+        <tr><td>Combinaciones</td><td class="desc">No</td><td class="desc">No</td><td>C<sub>n,m</sub> = n! / (m!·(n−m)!)</td></tr>
+        <tr><td>Comb. con repetición</td><td class="desc">No</td><td class="desc">No</td><td>CR<sub>n,m</sub> = C<sub>n+m−1,m</sub></td></tr>
+      </tbody>
+    </table>
+
+    <p style="font-family:Arial,sans-serif;font-size:12px;font-weight:700;color:#4a4a47;margin:0.75rem 0 6px">Propiedades de la probabilidad</p>
+    <ul class="clist">
+      <li><strong>Regla de Laplace:</strong> <code>P(A) = casos favorables / casos posibles</code> (equiprobabilidad)</li>
+      <li><code>P(Ā) = 1 − P(A)</code> &nbsp;·&nbsp; <code>P(∅) = 0</code> &nbsp;·&nbsp; <code>0 ≤ P(A) ≤ 1</code></li>
+      <li><code>P(A∪B) = P(A) + P(B) − P(A∩B)</code></li>
+    </ul>
+
+    <p style="font-family:Arial,sans-serif;font-size:12px;font-weight:700;color:#4a4a47;margin:0.75rem 0 6px">Probabilidad condicionada e independencia</p>
+    <div class="formula-block purple">P(A|B) = P(A∩B) / P(B)   (probabilidad de A dado que ocurrió B)</div>
+    <div class="formula-block purple">A y B independientes ⟺ P(A∩B) = P(A)·P(B)</div>
+
+    <p style="font-family:Arial,sans-serif;font-size:12px;font-weight:700;color:#4a4a47;margin:0.75rem 0 6px">Teoremas para experimentos compuestos</p>
+    <div class="formula-block purple">P. total:  P(B) = P(A₁)·P(B|A₁) + P(A₂)·P(B|A₂) + … + P(Aₙ)·P(B|Aₙ)</div>
+    <div class="formula-block purple">Bayes:  P(Aᵢ|B) = P(Aᵢ)·P(B|Aᵢ) / P(B)</div>
+    <p style="font-family:Arial,sans-serif;font-size:11px;color:#6b6b68">A₁, A₂, …, Aₙ deben formar un sistema completo de sucesos (incompatibles dos a dos, unión = espacio muestral)</p>
+  </div>
+
+  <!-- Inferencia -->
+  <div class="sec">
+    <div class="sec-title sec-title-purple">Sesión 3 · Inferencia estadística</div>
+
+    <div class="items">
+      <div class="item">
+        <div class="item-label">Distribución Binomial X~B(n,p)</div>
+        <div class="item-formula">P(X=k) = C(n,k)·p<sup>k</sup>·q<sup>n−k</sup></div>
+        <div class="item-desc">μ = n·p &nbsp;·&nbsp; σ² = n·p·q &nbsp;(q=1−p)</div>
+      </div>
+      <div class="item">
+        <div class="item-label">Distribución Normal X~N(μ,σ)</div>
+        <div class="item-formula">Z = (X − μ) / σ  ~  N(0,1)</div>
+        <div class="item-desc">Tipificación para usar tablas de la normal estándar</div>
+      </div>
+      <div class="item">
+        <div class="item-label">Binomial → Normal</div>
+        <div class="item-formula">Si n·p &gt; 5 (p&lt;0.5) o n·q &gt; 5 (p&gt;0.5)</div>
+        <div class="item-desc">X~B(n,p) ≈ X~N(np, √(npq))</div>
+      </div>
+    </div>
+
+    <p style="font-family:Arial,sans-serif;font-size:12px;font-weight:700;color:#4a4a47;margin:0.75rem 0 6px">Muestreo aleatorio</p>
+    <ul class="clist">
+      <li><strong>Simple:</strong> todos los individuos tienen igual probabilidad de ser elegidos</li>
+      <li><strong>Sistemático:</strong> se elige el primero al azar y el resto siguiendo un patrón regular</li>
+      <li><strong>Estratificado:</strong> se divide en estratos y se muestrea proporcionalmente en cada uno</li>
+      <li><strong>Por conglomerados:</strong> se seleccionan grupos naturales completos al azar</li>
+    </ul>
+
+    <p style="font-family:Arial,sans-serif;font-size:12px;font-weight:700;color:#4a4a47;margin:0.75rem 0 6px">Distribución de la media y proporción muestral</p>
+    <div class="formula-block purple">Media muestral X̄ ~ N(μ,  σ/√n)    (si la población es normal o n≥30)</div>
+    <div class="formula-block purple">Proporción muestral p̂ ~ N(p,  √(p·q/n))    (si n≥30)</div>
+
+    <p style="font-family:Arial,sans-serif;font-size:12px;font-weight:700;color:#4a4a47;margin:0.75rem 0 6px">Intervalos de confianza</p>
+    <div class="formula-block purple">IC para μ:  ( x̄ − z<sub>α/2</sub>·σ/√n  ,  x̄ + z<sub>α/2</sub>·σ/√n )</div>
+    <div class="formula-block purple">IC para p:  ( p̂ − z<sub>α/2</sub>·√(p̂·q̂/n)  ,  p̂ + z<sub>α/2</sub>·√(p̂·q̂/n) )</div>
+    <table class="ftable" style="max-width:360px">
+      <thead><tr><th>Confianza</th><th>z<sub>α/2</sub></th></tr></thead>
+      <tbody>
+        <tr><td>90%</td><td>1,645</td></tr>
+        <tr><td>95%</td><td>1,960</td></tr>
+        <tr><td>99%</td><td>2,576</td></tr>
+      </tbody>
+    </table>
+    <p style="font-family:Arial,sans-serif;font-size:11px;color:#6b6b68;margin-top:4px">Tamaño mínimo muestral para μ: n ≥ (z<sub>α/2</sub>·σ/e)² &nbsp;·&nbsp; Para p: n ≥ z<sub>α/2</sub>²·p̂·q̂/e²</p>
+  </div>
+</div>
+
+<!-- ══════════ PANEL: PROG. LINEAL ══════════ -->
+<div class="panel" id="panel-proglineal">
+
+  <div class="sec">
+    <div class="sec-title sec-title-amber">Sesión 4 · Programación lineal e inecuaciones</div>
+
+    <p style="font-family:Arial,sans-serif;font-size:12px;font-weight:700;color:#4a4a47;margin-bottom:6px">Inecuaciones con una incógnita</p>
+    <ul class="clist">
+      <li><strong>1.er grado:</strong> operar como ecuación; si se multiplica/divide por negativo, <em>la desigualdad se invierte</em></li>
+      <li><strong>Orden superior:</strong> hallar raíces de la ecuación, estudiar el signo en cada intervalo</li>
+      <li><strong>Racionales:</strong> pasar todo al primer miembro, factorizar numerador y denominador, estudiar el signo del cociente</li>
+      <li><strong>Sistema de inecuaciones:</strong> resolver cada una por separado y hallar la intersección</li>
+    </ul>
+
+    <p style="font-family:Arial,sans-serif;font-size:12px;font-weight:700;color:#4a4a47;margin:0.75rem 0 6px">Inecuaciones con dos incógnitas</p>
+    <ul class="clist">
+      <li>Representar la recta frontera <code>ax + by = c</code></li>
+      <li>Elegir el semiplano que cumple la inecuación (probar con un punto, p.ej. el origen)</li>
+      <li>Desigualdad <strong>estricta</strong> (&lt;, &gt;): línea discontinua; <strong>no estricta</strong> (≤, ≥): línea sólida</li>
+      <li><strong>Sistema:</strong> la solución es la intersección de todos los semiplanos</li>
+    </ul>
+
+    <p style="font-family:Arial,sans-serif;font-size:12px;font-weight:700;color:#4a4a47;margin:0.75rem 0 6px">Programación lineal: método de resolución</p>
+    <div class="callout" style="border-left:3px solid #ef9f27;background:#fdf6e8">
+      <strong>1.</strong> Definir las variables (x, y) y la <strong>función objetivo</strong> f(x,y) = ax + by a maximizar o minimizar.<br>
+      <strong>2.</strong> Escribir las <strong>restricciones</strong> como sistema de inecuaciones (incluir x≥0, y≥0 si procede).<br>
+      <strong>3.</strong> Representar la <strong>región factible</strong> (intersección de semiplanos). Si está vacía: sin solución.<br>
+      <strong>4.</strong> Calcular los <strong>vértices</strong> de la región factible (intersecciones de las rectas frontera).<br>
+      <strong>5.</strong> Evaluar f(x,y) en cada vértice. El <strong>óptimo se alcanza siempre en un vértice</strong>.<br>
+      <strong>Caso especial:</strong> si dos vértices dan el mismo valor óptimo, todos los puntos del segmento entre ellos son también óptimos.
+    </div>
+
+    <p style="font-family:Arial,sans-serif;font-size:12px;font-weight:700;color:#4a4a47;margin:0.75rem 0 6px">Esquema rápido</p>
+    <table class="ftable">
+      <thead><tr><th>Elemento</th><th>Descripción</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td>Variables</td><td class="desc">Cantidades a determinar</td><td>x = unidades prod. A</td></tr>
+        <tr><td>Función objetivo</td><td class="desc">Expresión lineal a optimizar</td><td>f = 3x + 5y (maximizar)</td></tr>
+        <tr><td>Restricciones</td><td class="desc">Sistema de inecuaciones</td><td>2x + y ≤ 100; x ≥ 0</td></tr>
+        <tr><td>Región factible</td><td class="desc">Área que cumple todas las restricciones</td><td>Polígono convexo</td></tr>
+        <tr><td>Vértices</td><td class="desc">Candidatos al óptimo</td><td>(0,0), (40,20), …</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════ FOOTER ══════════ -->
+<div style="border-top:0.5px solid #c8c7c2;margin-top:2.5rem;padding-top:1rem">
+  <p style="font-family:Arial,sans-serif;font-size:10px;color:#8b8b88;text-align:center">Material elaborado a partir de los resúmenes ESPACIO PRO © Oxford University Press España, S. A. · Matemáticas Bachillerato · Uso didáctico interno</p>
+</div>
+
+</div><!-- .page -->
+
+<script>
+var tabColors = {
+  analisis:  { active:'active-teal',   bg:'#d0f0e5', fg:'#095c43', bd:'#1d9e75' },
+  algebra:   { active:'active-blue',   bg:'#d8ebfc', fg:'#0b4a87', bd:'#378add' },
+  estadistica:{ active:'active-purple', bg:'#e8e6fd', fg:'#3a3395', bd:'#7f77dd' },
+  proglineal:{ active:'active-amber',  bg:'#fdefd0', fg:'#7a3e05', bd:'#ef9f27' }
+};
+function showTab(name) {
+  var panels = ['analisis','algebra','estadistica','proglineal'];
+  panels.forEach(function(p) {
+    var panel = document.getElementById('panel-'+p);
+    var btn = document.getElementById('btn-'+p);
+    if (p === name) {
+      panel.classList.add('active');
+      btn.className = 'tab-btn ' + tabColors[p].active;
+    } else {
+      panel.classList.remove('active');
+      btn.className = 'tab-btn';
+    }
+  });
+}
+document.addEventListener('DOMContentLoaded', function() { showTab('analisis'); });
+</script>
+</body>
+</html>
